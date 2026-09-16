@@ -11,9 +11,13 @@
   z-index: 50;
   grid-template-rows: 1fr auto;
   gap: 1rem;
-  padding: clamp(1rem, 4vw, 3rem);
+  padding: clamp(0.75rem, 4vw, 3rem);
+  /* En iOS la barra inferior se come el pie si no se respeta el área segura. */
+  padding-bottom: max(clamp(0.75rem, 4vw, 3rem), env(safe-area-inset-bottom));
   background: rgba(0, 0, 0, 0.96);
   border: 0;
+  max-width: 100vw;
+  max-height: 100vh;
 }
 
 .backdrop::backdrop {
@@ -24,7 +28,8 @@
   display: grid;
   place-items: center;
   min-height: 0;
-  margin: 0;
+  /* Deja libres los carriles laterales para que las flechas no tapen la foto. */
+  margin: 0 max(0px, calc(var(--tap) - 1rem));
 }
 
 .image {
@@ -58,8 +63,8 @@
   position: absolute;
   display: grid;
   place-items: center;
-  width: 48px;
-  height: 48px;
+  width: max(48px, var(--tap));
+  height: max(48px, var(--tap));
   border: 0;
   background: none;
   color: var(--fg);

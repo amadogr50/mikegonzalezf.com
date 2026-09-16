@@ -9,17 +9,48 @@
 
   --font-sans: var(--font-raleway), 'Helvetica Neue', Helvetica, Arial, sans-serif;
 
-  --step-hero: clamp(2.75rem, 9vw, 5rem);
-  --step-title: clamp(1.75rem, 5vw, 2.5rem);
-  --step-tile: clamp(1.25rem, 3vw, 2.5rem);
-  --step-body: 1rem;
-  --step-small: 0.875rem;
+  /* Escalas fluidas: el mínimo manda en móvil y el máximo evita que en un
+     monitor ancho el texto crezca sin control. */
+  --step-hero: clamp(2.25rem, 6vw, 5rem);
+  --step-title: clamp(1.375rem, 3.2vw, 2.5rem);
+  --step-tile: clamp(1.125rem, 2.2vw, 2.5rem);
+  --step-nav: clamp(0.9375rem, 2.4vw, 2.5rem);
+  --step-body: clamp(0.9375rem, 0.9vw, 1.125rem);
+  --step-small: clamp(0.8125rem, 0.85vw, 1rem);
   --step-fine: 0.625rem;
 
   --gap: clamp(1rem, 3vw, 2.5rem);
+
+  /* Ancho del contenido y del hero. Crecen por escalones en pantallas grandes:
+     dejarlos fijos en 1400 deja el sitio como una isla en un ultrawide. */
   --shell: 1400px;
-  --header-h: 104px;
+  --hero-w: 1140px;
+
+  /* Mínimo táctil recomendado por Apple; se usa como alto de los enlaces. */
+  --tap: 44px;
 }
+
+@media (min-width: 1800px) {
+  :root {
+    --shell: 1600px;
+    --hero-w: 1320px;
+  }
+}
+
+@media (min-width: 2400px) {
+  :root {
+    --shell: 2000px;
+    --hero-w: 1600px;
+  }
+}
+
+@media (min-width: 3000px) {
+  :root {
+    --shell: 2400px;
+    --hero-w: 1900px;
+  }
+}
+
 
 *,
 *::before,

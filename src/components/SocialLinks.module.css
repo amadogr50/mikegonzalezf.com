@@ -1,6 +1,7 @@
 .list {
   display: flex;
-  gap: 1rem;
+  gap: clamp(0.25rem, 1vw, 1rem);
+  margin-left: calc(var(--tap) / -4);
 }
 
 /* En la portada va anclada al borde derecho, como en el sitio de referencia. */
@@ -11,14 +12,15 @@
   transform: translateY(-50%);
   z-index: 15;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: clamp(0.5rem, 1vw, 1rem);
 }
 
 .link {
   display: grid;
   place-items: center;
-  width: 32px;
-  height: 32px;
+  /* El icono sigue midiendo 24px; lo que crece es la zona pulsable. */
+  width: var(--tap);
+  height: var(--tap);
   color: var(--fg);
   opacity: 0.85;
   transition: opacity 0.2s ease;
@@ -40,6 +42,7 @@
     transform: none;
     flex-direction: row;
     justify-content: center;
-    padding: 1.5rem 0;
+    margin-left: 0;
+    padding: 1rem 0 0;
   }
 }

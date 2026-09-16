@@ -1,7 +1,11 @@
 .hero {
   position: relative;
-  /* El hero del original es más estrecho que la parrilla de abajo. */
-  width: min(1140px, calc(100% - 2 * var(--gap)));
+  /* El hero del original es más estrecho que la parrilla de abajo; --hero-w
+     crece por escalones para que no quede diminuto en un ultrawide. */
+  /* El tercer término acota el alto a 72vh sin recortar la foto: se despeja el
+     ancho desde la relación de aspecto. Sin esto, en un 2560×1080 el hero se
+     come la pantalla entera y no se ve nada más. */
+  width: min(var(--hero-w), calc(100% - 2 * var(--gap)), calc(72svh * 1880 / 1218));
   margin: clamp(1rem, 3vw, 2.5rem) auto 0;
   aspect-ratio: 1880 / 1218;
   overflow: hidden;

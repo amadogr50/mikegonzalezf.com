@@ -15,32 +15,34 @@ export async function SiteHeader({ current }: { current?: string }) {
 
   return (
     <header className={styles.header}>
-      <Link href="/" className={styles.brand}>
-        <MediaImage
-          media={settings.logo}
-          className={styles.logo}
-          sizes="62px"
-          alt={settings.siteTitle}
-          priority
-        />
-        <span className={styles.names}>
-          <span className={styles.siteTitle}>{settings.siteTitle}</span>
-          {settings.tagline ? <span className={styles.tagline}>{settings.tagline}</span> : null}
-        </span>
-      </Link>
+      <div className={styles.inner}>
+        <Link href="/" className={styles.brand}>
+          <MediaImage
+            media={settings.logo}
+            className={styles.logo}
+            sizes="72px"
+            alt={settings.siteTitle}
+            priority
+          />
+          <span className={styles.names}>
+            <span className={styles.siteTitle}>{settings.siteTitle}</span>
+            {settings.tagline ? <span className={styles.tagline}>{settings.tagline}</span> : null}
+          </span>
+        </Link>
 
-      <nav className={styles.nav} aria-label="Principal">
-        {NAV.map((item) => (
-          <Link
-            key={item.href}
-            href={item.href}
-            className={`${styles.link} ${current === item.href ? styles.current : ''}`}
-            aria-current={current === item.href ? 'page' : undefined}
-          >
-            {item.label}
-          </Link>
-        ))}
-      </nav>
+        <nav className={styles.nav} aria-label="Principal">
+          {NAV.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className={`${styles.link} ${current === item.href ? styles.current : ''}`}
+              aria-current={current === item.href ? 'page' : undefined}
+            >
+              {item.label}
+            </Link>
+          ))}
+        </nav>
+      </div>
     </header>
   )
 }

@@ -2,12 +2,18 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: clamp(0.75rem, 2.5vw, 1.75rem);
-  padding: clamp(1.5rem, 4vw, 3rem) 1rem 0.5rem;
+  gap: 0 clamp(0.75rem, 2vw, 1.75rem);
+  padding: clamp(1rem, 3vw, 3rem) var(--gap) 0.5rem;
+  max-width: var(--shell);
+  margin: 0 auto;
 }
 
 .link {
-  font-size: var(--step-title);
+  /* Seis categorías: con la escala de título llenaban tres líneas en un móvil. */
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  font-size: var(--step-nav);
   font-weight: 400;
   color: var(--fg-dim);
   text-decoration: underline;

@@ -2,24 +2,32 @@
   position: sticky;
   top: 0;
   z-index: 20;
+  background: var(--bg);
+}
+
+/* Alineado con el ancho del contenido: en un ultrawide, pegar la marca y el menú
+   a los bordes de la pantalla los deja a metros del resto de la página. */
+.inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--gap);
-  padding: 1.5rem clamp(1rem, 4vw, 3.5rem);
-  background: var(--bg);
+  max-width: var(--shell);
+  margin: 0 auto;
+  padding: clamp(0.75rem, 1.5vw, 1.5rem) var(--gap);
 }
 
 .brand {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: clamp(0.625rem, 1vw, 1rem);
   min-width: 0;
+  min-height: var(--tap);
 }
 
 .logo {
-  width: 62px;
-  height: 62px;
+  width: clamp(40px, 3.4vw, 72px);
+  height: clamp(40px, 3.4vw, 72px);
   object-fit: contain;
   flex: none;
 }
@@ -30,9 +38,9 @@
 
 .siteTitle {
   display: block;
-  font-size: 1.75rem;
+  font-size: clamp(1.125rem, 1.6vw, 2rem);
   font-weight: 700;
-  line-height: 1.1;
+  line-height: 1.15;
   color: var(--fg);
 }
 
@@ -46,12 +54,20 @@
 
 .nav {
   display: flex;
-  gap: clamp(1rem, 3vw, 2.25rem);
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: clamp(0.25rem, 2vw, 2.25rem);
   font-size: var(--step-small);
   color: var(--fg-dim);
 }
 
 .link {
+  /* El texto mide 22px de alto; el padding lleva el área pulsable al mínimo
+     táctil sin cambiar cómo se ve. */
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  padding: 0 clamp(0.25rem, 0.6vw, 0.5rem);
   transition: color 0.2s ease;
 }
 
@@ -63,18 +79,18 @@
   color: var(--fg);
 }
 
-@media (max-width: 640px) {
-  .header {
-    flex-wrap: wrap;
-    padding: 1rem;
+/* Por debajo de esto la marca y el menú no caben en una línea. */
+@media (max-width: 600px) {
+  .inner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.25rem;
+    padding: 0.75rem var(--gap) 0.25rem;
   }
 
-  .logo {
-    width: 44px;
-    height: 44px;
-  }
-
-  .siteTitle {
-    font-size: 1.25rem;
+  .nav {
+    justify-content: flex-start;
+    gap: 0.75rem;
+    margin-left: calc(-1 * clamp(0.25rem, 0.6vw, 0.5rem));
   }
 }
