@@ -51,3 +51,7 @@ node_modules/
 
 # log del dev server lanzado en segundo plano
 dev.log
+
+# Contenido extraído del sitio Wix de referencia: 880 MB de originales.
+# Se regenera con `pnpm tsx scripts/scrape-reference.ts`.
+scripts/data/images/

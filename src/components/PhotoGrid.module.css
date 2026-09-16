@@ -1,0 +1,67 @@
+/* Columnas CSS: respeta el alto natural de cada foto sin medir nada en JS. */
+.grid {
+  column-count: 3;
+  column-gap: clamp(1rem, 2.5vw, 2rem);
+  max-width: var(--shell);
+  margin: 0 auto;
+  padding: clamp(1.5rem, 4vw, 3rem) var(--gap);
+}
+
+@media (max-width: 1100px) {
+  .grid {
+    column-count: 2;
+  }
+}
+
+@media (max-width: 640px) {
+  .grid {
+    column-count: 1;
+  }
+}
+
+.item {
+  break-inside: avoid;
+  margin: 0 0 clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.button {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+  text-align: left;
+}
+
+.image {
+  width: 100%;
+  height: auto;
+  transition: opacity 0.3s ease;
+}
+
+.button:hover .image {
+  opacity: 0.85;
+}
+
+.caption {
+  margin-top: 0.6rem;
+  font-size: var(--step-small);
+  line-height: 1.45;
+  color: var(--fg-dim);
+}
+
+.title {
+  display: block;
+  color: var(--fg);
+}
+
+.meta {
+  display: block;
+  white-space: pre-line;
+  color: var(--fg-muted);
+}
+
+.figure {
+  margin: 0;
+}

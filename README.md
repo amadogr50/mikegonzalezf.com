@@ -92,14 +92,56 @@ Los hosts desde los que se accede tienen que estar en `allowedDevOrigins`
 
 Para dejar de publicarlo: `tailscale serve --https=443 off`.
 
+## Modelo de contenido
+
+El sitio original es un Wix donde cada galería es una página suelta. Aquí el
+contenido está normalizado:
+
+| Colección              | Para qué                                                              |
+| ---------------------- | --------------------------------------------------------------------- |
+| `projects`             | Cada galería: título, subtítulo, portada, orden y su lista de fotos    |
+| `photos`               | Cada foto catalogada una sola vez: imagen, título, pie y año           |
+| `media`                | Los archivos, con `alt` obligatorio y tamaños derivados                |
+| `contact-submissions`  | Lo que llega por el formulario                                         |
+
+| Global           | Para qué                                                       |
+| ---------------- | -------------------------------------------------------------- |
+| `site-settings`  | Nombre, descriptor, logo, redes, copyright y SEO por defecto    |
+| `home-page`      | Slides del hero, título de sección y proyectos destacados       |
+| `about-page`     | Biografía, retratos, exposiciones y datos de contacto           |
+
+**Una foto puede estar en varios proyectos.** En el sitio original «General» es
+una selección que repite 23 fotos de las otras galerías, así que la relación no
+puede ser un campo en la foto: la galería es un array ordenado dentro de cada
+proyecto, y `photos.projects` es un campo `join` de sólo lectura que muestra la
+relación inversa. Cada proyecto manda sobre su propio orden.
+
+## Contenido desde el sitio de referencia
+
+Dos scripts, ninguno necesario para el día a día:
+
+```bash
+pnpm scrape   # extrae el Wix original a scripts/data/ (necesita Playwright)
+pnpm seed     # vuelca ese JSON en Payload; es idempotente
+```
+
+El scrape hace falta porque la galería de Wix se monta en cliente: el HTML crudo
+no trae una sola foto. Las imágenes descargadas (~880 MB de originales) no se
+versionan; `scripts/data/reference.json` sí, porque es la fuente de la siembra.
+
 ## Estructura
 
 ```
 src/
+  actions/           server actions (formulario de contacto)
   app/
     (frontend)/      sitio público
     (payload)/       panel de admin y rutas API de Payload
-  collections/       modelo de contenido (Users, Media)
+  collections/       projects, photos, media, contact-submissions, users
+  components/        componentes de React + CSS Modules
+  globals/           site-settings, home-page, about-page
+  lib/               acceso a datos cacheado y utilidades
   payload.config.ts  configuración: DB, plugins, colecciones
   payload-types.ts   tipos generados — no editar a mano
+scripts/             scrape + seed
 ```

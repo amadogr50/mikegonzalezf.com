@@ -1,0 +1,80 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gap);
+  padding: 1.5rem clamp(1rem, 4vw, 3.5rem);
+  background: var(--bg);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.logo {
+  width: 62px;
+  height: 62px;
+  object-fit: contain;
+  flex: none;
+}
+
+.names {
+  min-width: 0;
+}
+
+.siteTitle {
+  display: block;
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--fg);
+}
+
+.tagline {
+  display: block;
+  font-size: var(--step-small);
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  color: var(--fg);
+}
+
+.nav {
+  display: flex;
+  gap: clamp(1rem, 3vw, 2.25rem);
+  font-size: var(--step-small);
+  color: var(--fg-dim);
+}
+
+.link {
+  transition: color 0.2s ease;
+}
+
+.link:hover {
+  color: var(--fg);
+}
+
+.current {
+  color: var(--fg);
+}
+
+@media (max-width: 640px) {
+  .header {
+    flex-wrap: wrap;
+    padding: 1rem;
+  }
+
+  .logo {
+    width: 44px;
+    height: 44px;
+  }
+
+  .siteTitle {
+    font-size: 1.25rem;
+  }
+}

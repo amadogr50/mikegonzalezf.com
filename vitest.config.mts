@@ -7,6 +7,7 @@ export default defineConfig({
   test: {
     environment: 'jsdom',
     setupFiles: ['./vitest.setup.ts'],
-    include: ['tests/int/**/*.int.spec.ts'],
+    // Integración en tests/int; los unitarios van junto a su fuente en src/.
+    include: ['tests/int/**/*.int.spec.ts', 'src/**/*.test.ts'],
   },
 })

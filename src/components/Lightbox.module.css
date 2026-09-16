@@ -1,0 +1,92 @@
+/* Sólo se maqueta cuando está abierto: poner `display` en el .backdrop a secas
+   pisa el `display: none` que el navegador da al <dialog> cerrado, y el panel
+   negro se queda tapando la página. */
+.backdrop[open] {
+  display: grid;
+}
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  grid-template-rows: 1fr auto;
+  gap: 1rem;
+  padding: clamp(1rem, 4vw, 3rem);
+  background: rgba(0, 0, 0, 0.96);
+  border: 0;
+}
+
+.backdrop::backdrop {
+  background: rgba(0, 0, 0, 0.96);
+}
+
+.figure {
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  margin: 0;
+}
+
+.image {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.caption {
+  text-align: center;
+  font-size: var(--step-small);
+  color: var(--fg-dim);
+}
+
+.title {
+  display: block;
+  color: var(--fg);
+}
+
+.meta {
+  display: block;
+  white-space: pre-line;
+  color: var(--fg-muted);
+}
+
+.close,
+.prev,
+.next {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 0;
+  background: none;
+  color: var(--fg);
+  font-size: 1.75rem;
+  cursor: pointer;
+  opacity: 0.7;
+}
+
+.close:hover,
+.prev:hover,
+.next:hover {
+  opacity: 1;
+}
+
+.close {
+  top: 0.5rem;
+  right: 0.75rem;
+}
+
+.prev {
+  left: 0.5rem;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.next {
+  right: 0.5rem;
+  top: 50%;
+  transform: translateY(-50%);
+}

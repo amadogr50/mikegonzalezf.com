@@ -1,18 +1,47 @@
+import type { Metadata } from 'next'
+import { Raleway } from 'next/font/google'
 import React from 'react'
+
+import { SiteFooter } from '../../components/SiteFooter'
+import { SiteHeader } from '../../components/SiteHeader'
+import { getSiteSettings } from '../../lib/payload'
 import './styles.css'
 
-export const metadata = {
-  description: 'A blank template using Payload in a Next.js app.',
-  title: 'Payload Blank Template',
+// El sitio de referencia usa Raleway; self-hosted por next/font evita el salto de fuente.
+const raleway = Raleway({
+  subsets: ['latin'],
+  weight: ['400', '700'],
+  variable: '--font-raleway',
+  display: 'swap',
+})
+
+export async function generateMetadata(): Promise<Metadata> {
+  const settings = await getSiteSettings()
+
+  return {
+    title: {
+      default: settings.seo?.title || settings.siteTitle,
+      template: `%s | ${settings.siteTitle}`,
+    },
+    description: settings.seo?.description ?? undefined,
+    openGraph: {
+      title: settings.seo?.title || settings.siteTitle,
+      description: settings.seo?.description ?? undefined,
+      type: 'website',
+    },
+  }
 }
 
-export default async function RootLayout(props: { children: React.ReactNode }) {
-  const { children } = props
-
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="es" className={raleway.variable}>
       <body>
-        <main>{children}</main>
+        <a className="skipLink" href="#main">
+          Ir al contenido principal
+        </a>
+        <SiteHeader />
+        <main id="main">{children}</main>
+        <SiteFooter />
       </body>
     </html>
   )

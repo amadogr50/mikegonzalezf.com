@@ -1,0 +1,56 @@
+.section {
+  padding: clamp(3rem, 10vw, 8rem) var(--gap) clamp(2rem, 6vw, 5rem);
+  scroll-margin-top: var(--header-h);
+}
+
+.heading {
+  font-size: var(--step-hero);
+  font-weight: 700;
+  line-height: 1.15;
+  text-align: center;
+  color: #ffffff;
+  margin-bottom: clamp(2rem, 6vw, 4.5rem);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  max-width: var(--shell);
+  margin: 0 auto;
+}
+
+.tile {
+  display: block;
+}
+
+.frame {
+  display: block;
+  position: relative;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  background: #0a0a0a;
+}
+
+.image {
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.tile:hover .image {
+  transform: scale(1.04);
+}
+
+.label {
+  display: block;
+  margin-top: clamp(1rem, 3vw, 2.5rem);
+  font-size: var(--step-tile);
+  font-weight: 400;
+  color: var(--fg-dim);
+  text-align: center;
+  transition: color 0.2s ease;
+}
+
+.tile:hover .label {
+  color: var(--fg);
+}

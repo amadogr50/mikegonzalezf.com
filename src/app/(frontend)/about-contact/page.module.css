@@ -1,0 +1,103 @@
+.page {
+  max-width: var(--shell);
+  margin: 0 auto;
+  padding: clamp(2rem, 6vw, 4rem) var(--gap);
+}
+
+.heading {
+  font-size: var(--step-title);
+  font-weight: 700;
+  text-align: center;
+  color: var(--fg);
+}
+
+.subtitle {
+  margin-top: 0.75rem;
+  font-size: var(--step-title);
+  font-weight: 400;
+  text-align: center;
+  color: var(--fg-dim);
+}
+
+.bioLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(1.5rem, 5vw, 4rem);
+  margin-top: clamp(2rem, 6vw, 4rem);
+  align-items: start;
+}
+
+.portraits {
+  display: grid;
+  gap: clamp(1rem, 3vw, 2rem);
+}
+
+.portrait {
+  width: 100%;
+  height: auto;
+}
+
+.bio {
+  color: var(--fg-dim);
+  text-align: justify;
+  hyphens: auto;
+}
+
+/* RichText envuelve los párrafos en un div propio, así que el gap del contenedor
+   no los separa: el margen tiene que ir en los <p>. */
+.bio :global(p) {
+  margin-bottom: 1.25rem;
+}
+
+.bio :global(p:last-child) {
+  margin-bottom: 0;
+}
+
+.section {
+  margin-top: clamp(3rem, 8vw, 6rem);
+}
+
+.sectionHeading {
+  font-size: var(--step-title);
+  font-weight: 400;
+  color: var(--fg);
+  margin-bottom: 1.25rem;
+}
+
+.expositions {
+  display: grid;
+  gap: 0.35rem;
+  font-size: var(--step-small);
+  color: var(--fg-dim);
+}
+
+.contactLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(1.5rem, 5vw, 4rem);
+  align-items: start;
+}
+
+.details {
+  display: grid;
+  gap: 0.75rem;
+  font-size: var(--step-small);
+  color: var(--fg-dim);
+}
+
+.email {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  justify-self: start;
+}
+
+.social {
+  margin-top: 0.75rem;
+}
+
+@media (max-width: 860px) {
+  .bioLayout,
+  .contactLayout {
+    grid-template-columns: 1fr;
+  }
+}

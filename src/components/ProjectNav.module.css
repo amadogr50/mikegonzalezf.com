@@ -1,0 +1,25 @@
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: clamp(0.75rem, 2.5vw, 1.75rem);
+  padding: clamp(1.5rem, 4vw, 3rem) 1rem 0.5rem;
+}
+
+.link {
+  font-size: var(--step-title);
+  font-weight: 400;
+  color: var(--fg-dim);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1px;
+  transition: color 0.2s ease;
+}
+
+.link:hover {
+  color: var(--fg);
+}
+
+.current {
+  color: var(--fg);
+}

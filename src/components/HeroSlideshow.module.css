@@ -1,0 +1,24 @@
+.hero {
+  position: relative;
+  /* El hero del original es más estrecho que la parrilla de abajo. */
+  width: min(1140px, calc(100% - 2 * var(--gap)));
+  margin: clamp(1rem, 3vw, 2.5rem) auto 0;
+  aspect-ratio: 1880 / 1218;
+  overflow: hidden;
+  background: #0a0a0a;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+
+.active {
+  opacity: 1;
+}
+
+.image {
+  object-fit: cover;
+}

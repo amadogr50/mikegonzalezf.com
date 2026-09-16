@@ -1,0 +1,45 @@
+.list {
+  display: flex;
+  gap: 1rem;
+}
+
+/* En la portada va anclada al borde derecho, como en el sitio de referencia. */
+.rail {
+  position: fixed;
+  right: clamp(0.75rem, 2vw, 2rem);
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 15;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.link {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  color: var(--fg);
+  opacity: 0.85;
+  transition: opacity 0.2s ease;
+}
+
+.link:hover {
+  opacity: 1;
+}
+
+.icon {
+  width: 24px;
+  height: 24px;
+  fill: currentColor;
+}
+
+@media (max-width: 900px) {
+  .rail {
+    position: static;
+    transform: none;
+    flex-direction: row;
+    justify-content: center;
+    padding: 1.5rem 0;
+  }
+}
