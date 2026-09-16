@@ -1,0 +1,6 @@
+# pnpm bloquea los scripts de instalación por defecto. Estos descargan o compilan
+# binarios nativos: sin ellos fallan el bundler, los tests y el procesado de imágenes.
+allowBuilds:
+  esbuild: true
+  sharp: true
+  unrs-resolver: true
